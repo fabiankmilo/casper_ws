@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>casper_bringup</name>
+  <version>1.0.0</version>
+  <description>CASPER: launch y configuración (mapeo con slam_toolbox, navegación con Nav2)</description>
+  <maintainer email="casper@todo.todo">CASPER</maintainer>
+  <license>Apache-2.0</license>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>casper_base</exec_depend>
+  <exec_depend>sllidar_ros2</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>laser_filters</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

@@ -1,0 +1,3 @@
+Guarda aquí las configuraciones de RViz (File -> Save Config As):
+  casper_mapeo.rviz  y  casper_navegacion.rviz
+Copia los archivos a la Jetson o ábrelos con: rviz2 -d <archivo>.rviz

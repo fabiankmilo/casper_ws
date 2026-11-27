@@ -1,0 +1,35 @@
+# CASPER - parámetros calibrados del driver de motores y de la IMU.
+# Para cambiar un valor: editar aquí (con --symlink-install no hace falta recompilar).
+# Los valores marcados "PISO" dependen de la superficie: recalibrar en el invernadero.
+
+skid_steer_4w_controller:
+  ros__parameters:
+    port: /dev/ttyUSB0              # se puede sobrescribir con el argumento motor_port:=
+    baudrate: 115200
+    id_der: 2
+    id_izq: 1
+    inv_fl: false
+    inv_rl: false
+    inv_fr: true
+    inv_rr: true
+    enc_inv_fl: false
+    enc_inv_rl: false
+    enc_inv_fr: true
+    enc_inv_rr: true
+    encoder_counts_per_rev: 16384.0 # 4096 líneas x4 (confirmado por el driver)
+    wheel_diameter: 0.2112          # PISO: diámetro efectivo (prueba de 5 m, error < 2 %)
+    track_width: 0.245
+    slip_factor: 4.27               # PISO: baldosa de oficina (calibrar_slip)
+    max_wheel_rpm: 60.0
+    ramp_ms: 500
+    comm_offline_ms: 500            # watchdog del driver ZLAC
+    cmd_vel_timeout: 0.5
+    loop_rate: 20.0
+    publish_tf: false               # odom -> base_link lo publica el EKF
+
+casper_imu:
+  ros__parameters:
+    axes: ['+z', '+y', '-x']        # validado: gravedad en +z, giro antihorario positivo
+    frame_id: imu_link
+    rate_hz: 100
+    sensor_mode: auto               # BNO086 -> sensores calibrados

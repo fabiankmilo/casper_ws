@@ -1,0 +1,18 @@
+# CASPER - Filtro del RPLIDAR S2: /scan -> /scan_filtered
+# Montaje nuevo: lidar centrado en la bandeja superior, sin marco alrededor.
+# El plano del láser (0.50 m) queda por encima de los parantes y de la powerbank,
+# así que ya no se necesita el LaserScanBoxFilter. Si diagnostico_scan.py llegara a
+# ver partes del robot, se vuelve a agregar.
+scan_to_scan_filter_chain:
+  ros__parameters:
+
+    # Rango válido. Los puntos fuera de rango pasan a NaN (slam_toolbox los ignora).
+    # upper_threshold debe ser >= max_laser_range de mapper.yaml (12 m en oficina).
+    # INVERNADERO: subir a 18.0 (máximo que reporta el driver del S2) junto con max_laser_range.
+    filter1:
+      name: range
+      type: laser_filters/LaserScanRangeFilter
+      params:
+        use_message_range_limits: false
+        lower_threshold: 0.15
+        upper_threshold: 15.0

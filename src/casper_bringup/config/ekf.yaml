@@ -1,0 +1,43 @@
+# CASPER - EKF (robot_localization) : encoders + giroscopio de la OAK-D Pro
+# Publica odom -> base_link y /odometry/filtered.
+# El driver de motores debe lanzarse con publish_tf:=false.
+#
+# Orden de las 15 banderas de *_config:
+#   [x, y, z,  roll, pitch, yaw,  vx, vy, vz,  vroll, vpitch, vyaw,  ax, ay, az]
+ekf_filter_node:
+  ros__parameters:
+    frequency: 30.0
+    sensor_timeout: 0.2
+    two_d_mode: true
+    publish_tf: true
+    print_diagnostics: true
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom          # slam_toolbox publica map -> odom
+
+    # Encoders: solo velocidades. vy = 0 es la restricción no holonómica del skid-steer.
+    # El giro de las ruedas NO se fusiona: en skid-steer patina y se toma del giroscopio.
+    odom0: /odom
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  false,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: false
+    odom0_relative: false
+    odom0_queue_size: 10
+
+    # IMU: solo velocidad angular en yaw. Las aceleraciones de una BMI270 sobre un
+    # chasis con vibración degradan más de lo que aportan en 2D.
+    imu0: /imu/data
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  false, false, true,
+                  false, false, false]
+    imu0_differential: false
+    imu0_relative: false
+    imu0_queue_size: 20
+    imu0_remove_gravitational_acceleration: true

@@ -1,0 +1,12 @@
+build/
+install/
+log/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.o
+*.so
+*.a
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>casper_base</name>
+  <version>1.0.0</version>
+  <description>CASPER: driver skid-steer ZLAC8015D (RS-485), IMU OAK-D Pro y herramientas de calibración</description>
+  <maintainer email="casper@todo.todo">CASPER</maintainer>
+  <license>Apache-2.0</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>python3-serial</exec_depend>
+  <!-- depthai (API 2.x) se instala con pip: python3 -m pip install "depthai>=2.24,<3" -->
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
